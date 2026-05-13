@@ -1,0 +1,5 @@
+# Created at 2026-05-07T07:23:08.244
+Boot Manifest-JAR contains absolute paths in classpath 'G:\E Commerce with Angular\02-backend\ecommerce\target\test-classes'
+Hint: <argLine>-Djdk.net.URLClassPath.disableClassPathURLCheck=true</argLine>
+'other' has different root
+
