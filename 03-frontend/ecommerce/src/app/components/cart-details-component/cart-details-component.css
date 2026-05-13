@@ -1,0 +1,30 @@
+.total-summary {
+    display: inline-block;
+    width: 320px;
+    max-width: 100%;
+    font-size: 1.2em;
+    text-align: right;
+    white-space: nowrap;
+}
+.cart-quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 140px;
+}
+
+.cart-quantity-action {
+    width: 28px;
+    text-align: center;
+}
+
+.cart-quantity-value {
+    display: inline-block;
+    min-width: 36px;
+    text-align: center;
+}
+
+.cart-subtotal {
+    min-width: 220px;
+    white-space: nowrap;
+}

@@ -6,6 +6,7 @@ import { CartItem } from '../common/cart-item';
   providedIn: 'root',
 })
 export class CartService {
+  
   cartItems: CartItem[] = [];
   
     totalPrice: Subject<number> = new Subject<number>();
@@ -36,7 +37,31 @@ export class CartService {
   
       this.computeCartTotals();
     }
+
+    /** Remove item from the cart */
+    removeItemFromCart(cartItem: CartItem) {
+    
+      const itemIndex = this.cartItems.findIndex(tempCartItem => tempCartItem.id === cartItem.id);
+      if (itemIndex > -1) {
+        this.cartItems.splice(itemIndex, 1);
+        this.computeCartTotals();
+      }
+    }
+
+    /** Decrease the item quantity from the cart */
+    decreaseItemQuantity(cartItem: CartItem) {
+      const existingCartItem = this.cartItems.find(tempCartItem => tempCartItem.id === cartItem.id);
+      if (existingCartItem) {
+        existingCartItem.quantity--;
+        if (existingCartItem.quantity === 0) {
+          this.removeItemFromCart(existingCartItem);
+        } else {
+          this.computeCartTotals();
+        }
+      }
+    }
   
+    /** Compute total price and quantity */
     computeCartTotals() {
       let totalPriceValue: number = 0;
       let totalQuantityValue: number = 0;
