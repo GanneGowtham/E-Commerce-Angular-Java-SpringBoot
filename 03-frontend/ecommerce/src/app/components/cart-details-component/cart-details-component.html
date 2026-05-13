@@ -15,9 +15,28 @@
                             <td><img [src]="item.imageUrl" [alt]="item.name" width="100"></td>
                             <td>{{ item.name }}</td>
                             <td>
-                                <div>
-                                    <strong>Quantity:</strong> {{ item.quantity }} <br>
-                                    <strong>Subtotal:</strong> {{ item.quantity * item.unitPrice | currency: 'INR' }}
+                                <div class="cart-summary">
+                                    <strong>Quantity:</strong>
+
+                                    <div class="cart-quantity-controls mt-1">
+                                        <div class="cart-quantity-action" *ngIf="item.quantity === 1">
+                                            <button type="button" (click)="removeItem(item)" class="fa fa-trash"></button>
+                                        </div>
+
+                                        <div class="cart-quantity-action" *ngIf="item.quantity > 1">
+                                            <button type="button" class="fa fa-minus" (click)="decreaseQuantity(item)"></button>
+                                        </div>
+
+                                        <span class="cart-quantity-value">{{ item.quantity }}</span>
+
+                                        <div class="cart-quantity-action">
+                                            <button type="button" class="fa fa-plus" (click)="increaseQuantity(item)"></button>
+                                        </div>
+                                    </div>
+
+                                    <div class="cart-subtotal">
+                                        <strong>Subtotal:</strong> {{ item.quantity * item.unitPrice | currency: 'INR' }}
+                                    </div>
                                 </div>
                             </td>
                         </tr>

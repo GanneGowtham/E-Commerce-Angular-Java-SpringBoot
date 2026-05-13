@@ -35,4 +35,14 @@ export class CartDetailsComponent {
     // Compute Total Price and Quantity
     this.cartService.computeCartTotals();
   }
+
+  increaseQuantity(cartItem: CartItem) {
+    this.cartService.addToCart(cartItem);
+  }
+  decreaseQuantity(cartItem: CartItem) {
+    this.cartService.decreaseItemQuantity(cartItem);
+  }
+  removeItem(cartItem: CartItem) {
+    this.cartService.removeItemFromCart(cartItem);
+  }
 }
