@@ -1,0 +1,60 @@
+<div class="main-content">
+    <div class="section-content section-content-p30">
+        <h4>Category: {{ currentCategoryName }}</h4>
+        <hr>
+        <div class="container-fluid">
+            <div class="row">
+
+                <!-- loop over the collection of products-->
+                <div *ngFor="let tempProduct of products" class="col-md-3">
+                    <div class="product-box">
+                        <a href="#" routerLink="/products/{{ tempProduct.id }}">
+                            <img src="{{ tempProduct.imageUrl }}" class="img-responsive" alt="">
+                        </a>
+                        <a href="#" routerLink="/products/{{ tempProduct.id }}">
+                            <h1>{{ tempProduct.name }}</h1>
+                        </a>
+                        <div class="price">
+                            {{ tempProduct.unitPrice | currency:'INR' }}
+                        </div>
+                        <button class="btn btn-primary" (click)="addToCart(tempProduct)">
+                            Add to cart
+                        </button>
+                        
+                    </div>
+                </div>
+
+                <!--  Display a warning message if no products are found  -->
+                <div *ngIf="products.length === 0 || !products" class="alert alert-warning col-md-12" role="alert">
+                    No products found for "{{ theUserInput }}"
+                </div>
+            </div>
+
+            <!-- pagination controls -->
+             <div class="footer-pagination">
+                <div class="row">
+                    <div class="col-md-9" style="padding-left: 30%;">
+                        <ngb-pagination
+                            [(page)]="thePageNumber"
+                            [pageSize]="thePageSize"
+                            [collectionSize]="theTotalElements"
+                            [maxSize]="5"
+                            [boundaryLinks]="true"
+                            (pageChange)=listProducts()>
+                        </ngb-pagination>
+                    </div>
+                    <div class="col-md-3 mt-2" style="text-align: right;">
+                        <span class="mr-2"> Page Size</span>
+                        <select #myPageSize (change)="updatePageSize(myPageSize.value)">
+                            <option value="2">2</option>
+                            <option value="5">5</option>
+                            <option value="10" selected="true">10</option>
+                            <option value="20">20</option>
+                            <option value="50">50</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
