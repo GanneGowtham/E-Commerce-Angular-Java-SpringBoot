@@ -1,0 +1,41 @@
+<div class="main-content">
+    <div class="section-content section-content-p30">
+        <div class="detail-section">
+            <div *ngIf="cartItems.length > 0" class="container-fluid">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Product Image</th>
+                            <th>Product Name</th>
+                            <th>Product Summary</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let item of cartItems">
+                            <td><img [src]="item.imageUrl" [alt]="item.name" width="100"></td>
+                            <td>{{ item.name }}</td>
+                            <td>
+                                <div>
+                                    <strong>Quantity:</strong> {{ item.quantity }} <br>
+                                    <strong>Subtotal:</strong> {{ item.quantity * item.unitPrice | currency: 'INR' }}
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="text-end mt-3">
+                    <div class="total-summary" style="font-size: 1.2em; text-align: right;">
+                        <strong>Total Quantity:</strong> {{ totalQuantity }} <br>
+                        <strong>Total Price:</strong> {{ totalPrice | currency: 'INR' }}
+                    </div>
+                </div>
+            </div>
+
+            <div *ngIf="cartItems.length === 0" class="container-fluid">
+                <div class="alert alert-info text-center" role="alert">
+                    Your cart is currently empty. Please add some products to your cart.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
